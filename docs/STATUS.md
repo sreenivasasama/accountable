@@ -1,4 +1,4 @@
-The MVP in `docs/plan.md` is built. It still needs a person to use it end to end (success criterion 8), and it has only been run on Windows.
+The MVP is built and described in `docs/spec.md`. It still needs a person to use it end to end in a real browser, and it has only been run on Windows.
 
 ## Running it
 
@@ -22,3 +22,4 @@ The data is in `data/accountable.db`. A change to the tables needs `npm run seed
 - 2026-12-29: wrote `docs/specs.md`, the requirements and design for the MVP. No code yet.
 - 2026-12-29: made three dashboard and pipeline mockups (A, B, C) with screenshots in `docs/mockups/`. Mockup B chosen for the dashboard and pipeline (`b-dashboard.html`, `b-pipeline.html`).
 - 2026-12-29: wrote `docs/plan.md`, the build plan in eight phases with its risks and tests. No code yet.
+- 2026-12-29: reorganized the docs for future changes. `docs/specs.md` is now `docs/spec.md` and describes the whole product; the MVP's intent and plan are in `docs/changes/mvp/`. Earlier entries use the old paths.

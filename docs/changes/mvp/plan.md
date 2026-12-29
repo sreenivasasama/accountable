@@ -1,6 +1,6 @@
 # Plan: the Accountable MVP
 
-Built from `docs/intent.md` and `docs/specs.md`, following mockup B.
+Built from `docs/changes/mvp/intent.md` and `docs/spec.md`, following mockup B.
 
 ## Files that change
 
