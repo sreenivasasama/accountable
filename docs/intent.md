@@ -10,7 +10,7 @@ Accountable is a business management system: a sales CRM that will grow into a f
 
 ### Five sections
 
-- **Dashboard**, the landing page: how sales are going at a glance. Deals won and revenue won month by month, the open pipeline and its expected revenue (each deal's value times its probability of close), a sales funnel showing how much value reaches each stage, recent activity, and the follow-ups that are coming up or overdue. It should be visually stunning, with at least a line chart, a bar chart and a visual of the pipeline. Which figures each one shows, and how, is the designer's call.
+- **Dashboard**, the landing page: how sales are going at a glance. Deals won and revenue won month by month, the open pipeline and its expected revenue (each deal's value times its probability of close), a sales funnel showing how much value reaches each stage, recent activity, and the follow-ups that are coming up or overdue. It should be visually stunning, with at least a line chart, a bar chart and a visual of the pipeline. Which figures each one shows, and how, is the designer's call. The monthly won deals and revenue cover the last 12 months, including this one, with no date picker; the pipeline figures show the current position.
 - **Organizations**: the companies we do business with. Open one to see its contacts and deals.
 - **Contacts**: the people we deal with, including leads and customers, with a filter by status. Open one to see their organization and a timeline of everything that has happened with them.
 - **Deals**: the potential sales, with each one's stage, value and close date. Open one to see its details and its timeline. A deal still open after its expected close date stands out, in the table and on its pipeline card.
@@ -20,16 +20,40 @@ Every table has a search box, columns you can sort by clicking their headings, a
 
 From any contact or deal you can log an activity (a note, call or email) and give it a follow-up date. A follow-up shows on the dashboard as a task until it's marked done. Activities can be edited and deleted too. When a deal moves to another stage, including Won or Lost, an entry such as "Moved from Proposal to Negotiation" appears in its timeline and in the dashboard's recent activity by itself.
 
+### Timelines and follow-ups
+
+- A contact's timeline includes the activities and stage entries of the deals where they're the main contact, as well as those logged on the contact directly.
+- A follow-up date is a date with no time. It's overdue from the day after, and one due today is marked "due today". The dashboard shows every follow-up that isn't done, however far ahead, most overdue first.
+- A follow-up can be marked done from the dashboard or the timeline.
+- Stage entries are read-only. They're removed only when their deal is deleted.
+
+### Deals and the pipeline
+
+- The usual probabilities are New 10%, Qualified 25%, Proposal 50%, Negotiation 75%, Won 100% and Lost 0%. Won and Lost are fixed and can't be changed by hand.
+- When a deal moves to Won or Lost, its close date becomes today, and can still be edited. Reopening the deal keeps that date, so it may show as late until a new one is set.
+- A deal created as Won or Lost has a close date of today by default, editable, so a past sale can be recorded.
+- A deal that's added, or has its stage changed from the edit form, puts its card at the top of the column.
+- The sales funnel runs from New to Won, and the value at each stage is cumulative. An open deal counts in every stage up to its current one, a won deal in every stage, and a lost deal in every stage up to the one it was lost from. A deal created as Lost counts only in New.
+
+### Deleting and moving
+
+- Deleting an organization also deletes its contacts, its deals and all their activities. The confirmation shows how many of each will go.
+- A contact who is the main contact on any deal can't be deleted until those deals have another main contact or are deleted. Otherwise, deleting a contact also deletes their activities.
+- Deleting a deal also deletes its activities and stage entries.
+- A contact who is a main contact can't change organization. Changing a deal's organization requires a new main contact from the new one.
+
 ### Four kinds of record
 
 - **Organization**: a company we do business with. Name, website, industry and notes. An organization has many contacts and many deals.
-- **Contact**: a person we deal with. Name, email, phone, job title, the organization they belong to, and a status (lead, qualified or customer). A lead is a contact with the lead status, so there's no separate list of leads.
-- **Deal**: a potential sale. Name, the organization and the main contact it is with, its stage (New, Qualified, Proposal, Negotiation, Won or Lost), its value in US dollars, its probability of close, and its expected or actual close date. Each stage has a usual probability of close, and a deal takes its new stage's probability when it moves; a probability set by hand is kept until the stage changes.
-- **Activity**: something that happened, or needs to happen, with a contact or deal. Type (note, call or email), the contact or deal it relates to, a description and when it happened, and optionally a follow-up date and whether it's done.
+- **Contact**: a person we deal with. Name, email, phone, job title, the organization they belong to, and a status (lead, qualified or customer). A lead is a contact with the lead status, so there's no separate list of leads. A new contact is a lead by default. Status only changes by hand, even when a deal is won. Every contact belongs to an organization, which can be added from the contact form.
+- **Deal**: a potential sale. Name, the organization and the main contact it is with, its stage (New, Qualified, Proposal, Negotiation, Won or Lost), its value in US dollars, its probability of close, and its expected or actual close date. Each stage has a usual probability of close, and a deal takes its new stage's probability when it moves; a probability set by hand is kept until the stage changes. Every deal has an organization and a main contact from that organization.
+- **Activity**: something that happened, or needs to happen, with a contact or deal. Type (note, call or email), the contact or deal it relates to, a description and when it happened, and optionally a follow-up date and whether it's done. It belongs to exactly one contact or one deal, and when it happened defaults to now.
+
+The only required fields are an organization's name; a contact's name, organization and status; a deal's name, organization, main contact, stage, value and close date; and an activity's type, description, when it happened and what it belongs to. Duplicate names are allowed. A deal's value can be zero but not negative.
 
 ### Sample data
 
-Accountable comes with realistic sample data, so every screen looks alive the first time it starts: organizations across several industries, contacts at every status, deals at every stage (including deals won and lost over the past months, deals expected to close in the months ahead and a few running late), and activities with some follow-ups due soon and some overdue.
+Accountable comes with realistic sample data, so every screen looks alive the first time it starts: organizations across several industries, contacts at every status, deals at every stage (including deals won and lost over the past months, deals expected to close in the months ahead and a few running late), and activities with some follow-ups due soon and some overdue. Sample dates are set relative to the day the data is seeded, and then stay fixed.
 
 ### Look and feel
 
