@@ -15,37 +15,47 @@ def stamp(value: datetime) -> str:
     return value.replace(tzinfo=UTC).isoformat()
 
 
-def timeline(conn: Connection, activity_where=(), stage_where=(), stages: bool = True) -> list[dict]:
+def timeline(
+    conn: Connection, activity_where=(), stage_where=(), stages: bool = True
+) -> list[dict]:
     """Activities and stage entries as one list, newest first."""
     deal_names = {
         row.id: f"{row.organization}: {row.name}"
         for row in conn.execute(
-            select(deals.c.id, deals.c.name, organizations.c.name.label("organization")).join(organizations)
+            select(deals.c.id, deals.c.name, organizations.c.name.label("organization")).join(
+                organizations
+            )
         )
     }
     contact_names = dict(conn.execute(select(contacts.c.id, contacts.c.name)).all())
-    entries = []
+    entries: list[dict] = []
     for row in conn.execute(select(activities).where(*activity_where)).mappings():
-        entries.append({
-            **row,
-            "kind": "activity",
-            "at": row["happened_at"],
-            "subject": deal_names[row["deal_id"]] if row["deal_id"] else contact_names[row["contact_id"]],
-        })
+        entries.append(
+            {
+                **row,
+                "kind": "activity",
+                "at": row["happened_at"],
+                "subject": deal_names[row["deal_id"]]
+                if row["deal_id"]
+                else contact_names[row["contact_id"]],
+            }
+        )
     if stages:
         for row in conn.execute(select(stage_changes).where(*stage_where)).mappings():
-            entries.append({
-                "kind": "stage",
-                "id": row["id"],
-                "type": "stage",
-                "description": f"Moved from {row['from_stage'].title()} to {row['to_stage'].title()}",
-                "deal_id": row["deal_id"],
-                "contact_id": None,
-                "at": row["changed_at"],
-                "follow_up_date": None,
-                "done": False,
-                "subject": deal_names[row["deal_id"]],
-            })
+            entries.append(
+                {
+                    "kind": "stage",
+                    "id": row["id"],
+                    "type": "stage",
+                    "description": f"Moved from {row['from_stage'].title()} to {row['to_stage'].title()}",
+                    "deal_id": row["deal_id"],
+                    "contact_id": None,
+                    "at": row["changed_at"],
+                    "follow_up_date": None,
+                    "done": False,
+                    "subject": deal_names[row["deal_id"]],
+                }
+            )
     entries.sort(key=lambda e: (e["at"], e["id"]), reverse=True)
     for entry in entries:
         entry.pop("happened_at", None)
@@ -73,12 +83,12 @@ def create(conn: Connection, data: Activity) -> dict:
         raise invalid("contact_id", "An activity belongs to one contact or one deal.")
     if data.contact_id is not None:
         get_row(conn, contacts, data.contact_id, "contact")
-    else:
+    if data.deal_id is not None:
         get_row(conn, deals, data.deal_id, "deal")
     values = data.model_dump()
     values["happened_at"] = clock.to_utc(data.happened_at) if data.happened_at else clock.now()
     values["done"] = data.done and data.follow_up_date is not None
-    id = conn.execute(insert(activities).values(values)).inserted_primary_key[0]
+    id = conn.execute(insert(activities).values(values).returning(activities.c.id)).scalar_one()
     return {"id": id}
 
 

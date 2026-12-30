@@ -1,16 +1,94 @@
-.totals { display: flex; gap: 28px; text-align: right; }
-.totals span { display: block; font-size: 12px; color: var(--muted); }
-.totals strong { font-family: var(--mono); font-size: 18px; }
-.board { display: grid; grid-template-columns: repeat(6, minmax(150px, 1fr)); gap: 10px; height: calc(100vh - 140px); min-height: 420px; }
-.column { display: flex; flex-direction: column; gap: 8px; min-height: 0; }
-.head { border-radius: 14px; padding: 14px 12px; }
-.head h2 { font-size: 14px; margin-bottom: 8px; }
-.head div { font-family: var(--mono); font-weight: 600; }
-.cards { flex: 1; min-height: 0; overflow-y: auto; list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
-.card { flex: none; background: #fff; border-radius: 12px; padding: 10px; cursor: grab; touch-action: none; }
-.card.late { background: #fde8ed; }
-.card a { color: var(--midnight); font-weight: 600; display: block; }
-.card small { display: flex; justify-content: space-between; gap: 4px; color: var(--muted); }
-.value { font-family: var(--mono); font-weight: 600; margin-top: 8px; }
-.dragging { opacity: 0.35; }
-.lifted { box-shadow: 0 10px 24px rgb(7 59 76 / 25%); list-style: none; cursor: grabbing; }
+.totals {
+  display: flex;
+  gap: 28px;
+  text-align: right;
+}
+.totals span {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+}
+.totals strong {
+  font-family: var(--mono);
+  font-size: 18px;
+}
+.board {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(150px, 1fr));
+  gap: 10px;
+  height: calc(100vh - 140px);
+  min-height: 420px;
+}
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+}
+.head {
+  border-radius: 14px;
+  padding: 14px 12px;
+}
+.head h2 {
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+.head div {
+  font-family: var(--mono);
+  font-weight: 600;
+}
+.cards {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.card {
+  flex: none;
+  background: #fff;
+  border-radius: 12px;
+  padding: 10px;
+  cursor: grab;
+  touch-action: none;
+}
+/* The deal's link covers the whole card, so a click anywhere opens it. */
+.card {
+  position: relative;
+}
+.card a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.card.late {
+  background: #fde8ed;
+}
+.card a {
+  color: var(--midnight);
+  font-weight: 600;
+  display: block;
+}
+.card small {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+  color: var(--muted);
+}
+.value {
+  font-family: var(--mono);
+  font-weight: 600;
+  margin-top: 8px;
+}
+.dragging {
+  opacity: 0.35;
+}
+.lifted {
+  box-shadow: 0 10px 24px rgb(7 59 76 / 25%);
+  list-style: none;
+  cursor: grabbing;
+}

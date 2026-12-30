@@ -17,7 +17,9 @@ def figures(conn: Connection) -> dict:
     today = clock.today()
     rows = conn.execute(select(deals)).mappings().all()
     open_deals = [d for d in rows if d["stage"] not in CLOSED]
-    months = {m: {"month": m, "count": 0, "revenue_cents": 0} for m in last_months(today)}
+    months: dict[str, dict] = {
+        m: {"month": m, "count": 0, "revenue_cents": 0} for m in last_months(today)
+    }
     for deal in rows:
         month = months.get(f"{deal['close_date']:%Y-%m}")
         if deal["stage"] == "won" and month:
@@ -26,7 +28,10 @@ def figures(conn: Connection) -> dict:
 
     funnel_stages = STAGES[: STAGES.index("won") + 1]
     reached = [
-        (funnel_stages.index(d["lost_from_stage"] if d["stage"] == "lost" else d["stage"]), d["value_cents"])
+        (
+            funnel_stages.index(d["lost_from_stage"] if d["stage"] == "lost" else d["stage"]),
+            d["value_cents"],
+        )
         for d in rows
     ]
     weighted = sum(d["value_cents"] * d["probability"] for d in open_deals)

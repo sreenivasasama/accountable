@@ -3,13 +3,15 @@ import { expect, test } from "./fixtures";
 import { dialog, save, unique } from "./helpers";
 
 const rows = (page: Page) => page.locator("tbody tr");
-const search = (page: Page, text: string) => page.getByRole("searchbox", { name: "Search" }).fill(text);
+const search = (page: Page, text: string) =>
+  page.getByRole("searchbox", { name: "Search" }).fill(text);
 
 async function sortByName(page: Page) {
   await search(page, "");
   const header = page.getByRole("columnheader", { name: "Name" });
   const names = () => page.locator("tbody tr td:first-child").allInnerTexts();
-  const sorted = async () => (await names()).toSorted((a, b) => a.localeCompare(b, "en", { numeric: true }));
+  const sorted = async () =>
+    (await names()).toSorted((a, b) => a.localeCompare(b, "en", { numeric: true }));
   await header.getByRole("button").click();
   await expect(header).toHaveAttribute("aria-sort", "ascending");
   expect(await names()).toEqual(await sorted());
@@ -33,7 +35,9 @@ async function editAndDelete(page: Page, kind: string, name: string) {
   await dialog(page).getByRole("button", { name: "Cancel" }).click();
   await expect(rows(page)).toHaveCount(1);
   await page.getByRole("button", { name: `Delete ${renamed}` }).click();
-  await dialog(page).getByRole("button", { name: `Delete ${kind}` }).click();
+  await dialog(page)
+    .getByRole("button", { name: `Delete ${kind}` })
+    .click();
   await expect(page.getByText("No matches.")).toBeVisible();
   await page.reload();
   await search(page, renamed);

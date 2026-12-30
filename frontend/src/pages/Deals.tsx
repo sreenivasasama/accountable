@@ -23,7 +23,12 @@ const columns: Column<Deal>[] = [
     cell: (d) => <StageLabel stage={d.stage} />,
   },
   { header: "Value", text: (d) => money(d.value_cents), sort: (d) => d.value_cents, numeric: true },
-  { header: "Probability", text: (d) => `${d.probability}%`, sort: (d) => d.probability, numeric: true },
+  {
+    header: "Probability",
+    text: (d) => `${d.probability}%`,
+    sort: (d) => d.probability,
+    numeric: true,
+  },
   {
     header: "Close date",
     text: (d) => formatDate(d.close_date),

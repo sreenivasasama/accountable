@@ -28,7 +28,12 @@ test("a new deal starts at its stage's probability and asks for what is missing"
   show(<Fields onClose={() => {}} organizations={organizations} contacts={contacts} />);
   expect([value("Stage"), value("Probability (%)")]).toEqual(["new", "10"]);
   await userEvent.click(screen.getByRole("button", { name: "Save" }));
-  for (const message of ["Enter a name.", "Choose an organization.", "Choose a main contact.", "Enter a close date."])
+  for (const message of [
+    "Enter a name.",
+    "Choose an organization.",
+    "Choose a main contact.",
+    "Enter a close date.",
+  ])
     expect(screen.getByText(message)).toBeTruthy();
   expect(screen.getByText("Enter an amount of zero or more.")).toBeTruthy();
 });

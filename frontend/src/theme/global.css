@@ -22,11 +22,34 @@
   --mono: "JetBrains Mono Variable", ui-monospace, monospace;
   color-scheme: light;
 }
-* { box-sizing: border-box; }
-body { margin: 0; background: var(--page); color: var(--midnight); font-family: var(--sans); font-size: 14px; }
-h1 { font-size: 26px; margin: 0; }
-h2 { font-size: 16px; margin: 0; }
-a { color: var(--cerulean-dark); text-decoration: none; }
-a:hover { text-decoration: underline; }
-.mono { font-family: var(--mono); }
-.muted { color: var(--muted); }
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--midnight);
+  font-family: var(--sans);
+  font-size: 14px;
+}
+h1 {
+  font-size: 26px;
+  margin: 0;
+}
+h2 {
+  font-size: 16px;
+  margin: 0;
+}
+a {
+  color: var(--cerulean-dark);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+.mono {
+  font-family: var(--mono);
+}
+.muted {
+  color: var(--muted);
+}

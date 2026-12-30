@@ -2,7 +2,7 @@ from sqlalchemy import Connection, delete, func, insert, or_, select, update
 
 from app import clock
 from app.models import Organization
-from app.schema import activities, contacts, deals, organizations
+from app.schema import STAGES, activities, contacts, deals, organizations
 from app.services import contacts as contact_service
 from app.services import deals as deal_service
 from app.services.common import get_row, merged
@@ -29,7 +29,9 @@ def detail(conn: Connection, id: int) -> dict:
 
 def create(conn: Connection, data: Organization) -> dict:
     values = {**data.model_dump(), "created_at": clock.now()}
-    id = conn.execute(insert(organizations).values(values)).inserted_primary_key[0]
+    id = conn.execute(
+        insert(organizations).values(values).returning(organizations.c.id)
+    ).scalar_one()
     return detail(conn, id)
 
 
@@ -58,7 +60,7 @@ def remove(conn: Connection, id: int) -> None:
     _, deal_ids, theirs = owned(conn, id)
     conn.execute(delete(activities).where(theirs))
     deal_service.remove_many(conn, deal_ids)
-    for stage in {"new", "qualified", "proposal", "negotiation", "won", "lost"}:
+    for stage in STAGES:
         deal_service.renumber(conn, deal_service.column(conn, stage))
     conn.execute(delete(contacts).where(contacts.c.organization_id == id))
     conn.execute(delete(organizations).where(organizations.c.id == id))

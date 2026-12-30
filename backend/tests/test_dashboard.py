@@ -30,10 +30,14 @@ def test_figures(client, make):
 def test_follow_ups_and_recent(client, make):
     deal = make.deal()
     for n in range(12):
-        make.activity(deal_id=deal["id"], description=str(n), happened_at=f"2026-06-01T{n:02d}:00:00Z")
+        make.activity(
+            deal_id=deal["id"], description=str(n), happened_at=f"2026-06-01T{n:02d}:00:00Z"
+        )
     make.activity(deal_id=deal["id"], description="far", follow_up_date="2027-01-01")
     make.activity(deal_id=deal["id"], description="overdue", follow_up_date="2026-06-01")
-    make.activity(deal_id=deal["id"], description="finished", follow_up_date="2026-06-02", done=True)
+    make.activity(
+        deal_id=deal["id"], description="finished", follow_up_date="2026-06-02", done=True
+    )
     figures = client.get("/api/dashboard").json()
     assert [f["description"] for f in figures["follow_ups"]] == ["overdue", "far"]
     assert len(figures["recent"]) == 10

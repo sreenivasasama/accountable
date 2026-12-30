@@ -1,4 +1,17 @@
-import { Area, AreaChart, Bar, BarChart, CartesianGrid, Funnel, FunnelChart, LabelList, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import {
+  Area,
+  AreaChart,
+  Bar,
+  BarChart,
+  CartesianGrid,
+  Funnel,
+  FunnelChart,
+  LabelList,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from "recharts";
 import { Link } from "react-router";
 import { useApi } from "../api/client";
 import type { Dashboard as Figures, Entry } from "../api/types";
@@ -12,7 +25,15 @@ import styles from "./Dashboard.module.css";
 
 const axis = { fontSize: 11, fontFamily: "var(--mono)", fill: "#56737d" };
 
-function Panel({ title, note, children }: { title: string; note?: string; children: React.ReactNode }) {
+function Panel({
+  title,
+  note,
+  children,
+}: {
+  title: string;
+  note?: string;
+  children: React.ReactNode;
+}) {
   return (
     <section className={ui.panel} aria-label={title}>
       <div className={ui.panelHead}>
@@ -42,9 +63,27 @@ export function Dashboard() {
 
   const thisMonth = new Date().toLocaleDateString("en-GB", { month: "long", year: "numeric" });
   const tiles = [
-    ["Open pipeline", money(data.open_value_cents), `${data.open_count} open deals`, "#06d6a0", "#073b4c"],
-    ["Expected revenue", money(data.expected_cents), "Value times probability", "#ffc145", "#073b4c"],
-    ["Revenue won this month", money(data.won_this_month.revenue_cents), thisMonth, "#f78c6b", "#073b4c"],
+    [
+      "Open pipeline",
+      money(data.open_value_cents),
+      `${data.open_count} open deals`,
+      "#06d6a0",
+      "#073b4c",
+    ],
+    [
+      "Expected revenue",
+      money(data.expected_cents),
+      "Value times probability",
+      "#ffc145",
+      "#073b4c",
+    ],
+    [
+      "Revenue won this month",
+      money(data.won_this_month.revenue_cents),
+      thisMonth,
+      "#f78c6b",
+      "#073b4c",
+    ],
     ["Deals won this month", String(data.won_this_month.count), thisMonth, "#0b6e8f", "#ffffff"],
   ];
   const months = data.by_month.map((m, i) => ({
@@ -64,12 +103,22 @@ export function Dashboard() {
       <div className={ui.header} style={{ marginBottom: 0 }}>
         <h1>Dashboard</h1>
         <span className="muted">
-          {new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" })}
+          {new Date().toLocaleDateString("en-GB", {
+            weekday: "long",
+            day: "numeric",
+            month: "long",
+            year: "numeric",
+          })}
         </span>
       </div>
       <div className={styles.tiles}>
         {tiles.map(([title, figure, note, background, color]) => (
-          <section key={title} className={styles.tile} style={{ background, color }} aria-label={title}>
+          <section
+            key={title}
+            className={styles.tile}
+            style={{ background, color }}
+            aria-label={title}
+          >
             <h2>{title}</h2>
             <strong>{figure}</strong>
             <span>{note}</span>
@@ -82,9 +131,21 @@ export function Dashboard() {
             <AreaChart data={months} margin={{ top: 8, right: 16 }}>
               <CartesianGrid vertical={false} stroke="#e4ebed" />
               <XAxis dataKey="name" tick={axis} tickLine={false} axisLine={false} interval={0} />
-              <YAxis tick={axis} tickLine={false} axisLine={false} width={70} tickFormatter={shortMoney} />
+              <YAxis
+                tick={axis}
+                tickLine={false}
+                axisLine={false}
+                width={70}
+                tickFormatter={shortMoney}
+              />
               <Tooltip formatter={(value) => [money(Number(value)), "Revenue"]} />
-              <Area dataKey="revenue_cents" stroke="#073b4c" strokeWidth={2.5} fill="#d5f7ec" dot={{ r: 3, fill: "#073b4c" }} />
+              <Area
+                dataKey="revenue_cents"
+                stroke="#073b4c"
+                strokeWidth={2.5}
+                fill="#d5f7ec"
+                dot={{ r: 3, fill: "#073b4c" }}
+              />
             </AreaChart>
           </ResponsiveContainer>
         </Panel>
@@ -93,7 +154,13 @@ export function Dashboard() {
             <BarChart data={months} margin={{ top: 8, right: 16 }}>
               <CartesianGrid vertical={false} stroke="#e4ebed" />
               <XAxis dataKey="name" tick={axis} tickLine={false} axisLine={false} interval={0} />
-              <YAxis tick={axis} tickLine={false} axisLine={false} width={30} allowDecimals={false} />
+              <YAxis
+                tick={axis}
+                tickLine={false}
+                axisLine={false}
+                width={30}
+                allowDecimals={false}
+              />
               <Tooltip formatter={(value) => [value, "Deals won"]} cursor={{ fill: "#f0f4f5" }} />
               <Bar dataKey="count" radius={[4, 4, 0, 0]} />
             </BarChart>
@@ -104,9 +171,20 @@ export function Dashboard() {
         <Panel title="Sales funnel" note="Value that reached each stage">
           <ResponsiveContainer width="100%" height={380}>
             <FunnelChart margin={{ right: 100 }}>
-              <Funnel dataKey="value_cents" data={funnel} lastShapeType="rectangle" isAnimationActive={false}>
+              <Funnel
+                dataKey="value_cents"
+                data={funnel}
+                lastShapeType="rectangle"
+                isAnimationActive={false}
+              >
                 <LabelList position="center" dataKey="name" content={FunnelName} />
-                <LabelList position="right" dataKey="amount" fill="#073b4c" stroke="none" fontFamily="var(--mono)" />
+                <LabelList
+                  position="right"
+                  dataKey="amount"
+                  fill="#073b4c"
+                  stroke="none"
+                  fontFamily="var(--mono)"
+                />
               </Funnel>
             </FunnelChart>
           </ResponsiveContainer>
@@ -124,7 +202,11 @@ export function Dashboard() {
                   <Subject entry={entry} />
                 </div>
                 <DueMark date={entry.follow_up_date!} />
-                <button className={ui.small} aria-label={`Done: ${entry.description}`} onClick={() => done.mutate(entry.id)}>
+                <button
+                  className={ui.small}
+                  aria-label={`Done: ${entry.description}`}
+                  onClick={() => done.mutate(entry.id)}
+                >
                   Done
                 </button>
               </li>
@@ -151,7 +233,13 @@ export function Dashboard() {
 }
 
 /** Stage names inside the funnel, light on the dark stages. */
-function FunnelName(props: { x?: unknown; y?: unknown; width?: unknown; height?: unknown; value?: unknown }) {
+function FunnelName(props: {
+  x?: unknown;
+  y?: unknown;
+  width?: unknown;
+  height?: unknown;
+  value?: unknown;
+}) {
   const { x, y, width, height, value } = props;
   const dark = value === "Negotiation" || value === "Won";
   return (

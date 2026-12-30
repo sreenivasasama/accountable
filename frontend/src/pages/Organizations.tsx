@@ -11,7 +11,12 @@ const columns: Column<OrganizationRow>[] = [
   { header: "Name", text: (o) => o.name },
   { header: "Industry", text: (o) => o.industry },
   { header: "Website", text: (o) => o.website },
-  { header: "Contacts", text: (o) => String(o.contact_count), sort: (o) => o.contact_count, numeric: true },
+  {
+    header: "Contacts",
+    text: (o) => String(o.contact_count),
+    sort: (o) => o.contact_count,
+    numeric: true,
+  },
   { header: "Deals", text: (o) => String(o.deal_count), sort: (o) => o.deal_count, numeric: true },
 ];
 

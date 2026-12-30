@@ -12,5 +12,12 @@ export default defineConfig({
     strictPort: true,
     proxy: { "/api": `http://127.0.0.1:${apiPort}` },
   },
-  test: { environment: "jsdom" },
+  test: {
+    environment: "jsdom",
+    coverage: {
+      include: ["src/**/*.{ts,tsx}"],
+      exclude: ["src/**/*.test.{ts,tsx}", "src/testing/**"],
+      thresholds: { lines: 80, statements: 80, functions: 80, branches: 80 },
+    },
+  },
 });

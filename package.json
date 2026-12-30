@@ -12,15 +12,36 @@
     "dev:web": "npm run dev -w frontend",
     "seed": "uv run --directory backend python -m app.seed",
     "typecheck": "npm run typecheck -w frontend && tsc -p tsconfig.json",
-    "test:api": "uv run pytest",
+    "test:api": "uv run pytest --cov=backend/app --cov-branch --cov-report=term-missing --cov-fail-under=80",
     "test:web": "npm run test -w frontend",
     "test:e2e": "playwright test",
-    "test": "npm run typecheck && npm run test:api && npm run test:web && npm run test:e2e"
+    "test": "npm run typecheck && npm run test:api && npm run test:web && npm run test:e2e",
+    "check": "run-s -c check:static test",
+    "check:quick": "run-s -c check:static typecheck test:api test:web",
+    "check:static": "run-s -c check:prettier check:eslint check:ruff-format check:ruff check:ty check:secrets",
+    "check:prettier": "prettier --check frontend e2e eslint.config.js playwright.config.ts",
+    "check:eslint": "eslint .",
+    "check:ruff-format": "uv run ruff format --check backend",
+    "check:ruff": "uv run ruff check backend",
+    "check:ty": "uv run ty check backend",
+    "check:secrets": "gitleaks git . --no-banner --redact && gitleaks dir . -c .gitleaks-folder.toml --no-banner --redact",
+    "format": "prettier --write frontend e2e eslint.config.js playwright.config.ts && uv run ruff format backend",
+    "prepare": "lefthook install"
   },
   "devDependencies": {
+    "@eslint/js": "^9.39.5",
     "@playwright/test": "^1.66.1",
     "@types/node": "^26.6.12",
+    "@typescript/native": "npm:typescript@^7.1.2",
     "concurrently": "^10.1.0",
-    "typescript": "^7.1.2"
+    "eslint": "^9.39.5",
+    "eslint-plugin-jsx-a11y": "^6.10.2",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.1",
+    "lefthook": "^2.3.3",
+    "npm-run-all2": "^9.1.0",
+    "prettier": "^3.10.3",
+    "typescript": "npm:@typescript/typescript6@^6.0.2",
+    "typescript-eslint": "^8.79.0"
   }
 }

@@ -34,6 +34,9 @@ export function useSave<V, R = unknown>(save: (value: V) => Promise<R>) {
   return useMutation({
     mutationFn: save,
     // A delete confirmation that is still open must not ask about the record that has just gone.
-    onSuccess: () => client.invalidateQueries({ predicate: (q) => !String(q.queryKey[0]).endsWith("/delete-impact") }),
+    onSuccess: () =>
+      client.invalidateQueries({
+        predicate: (q) => !String(q.queryKey[0]).endsWith("/delete-impact"),
+      }),
   });
 }

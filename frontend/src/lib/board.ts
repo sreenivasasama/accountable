@@ -23,7 +23,13 @@ export function toColumns(deals: Deal[]): Columns {
 }
 
 /** What the board shows as soon as a card is dropped, before the server answers. */
-export function moveCard(deals: Deal[], id: number, stage: Stage, position: number, today = localDate()): Deal[] {
+export function moveCard(
+  deals: Deal[],
+  id: number,
+  stage: Stage,
+  position: number,
+  today = localDate(),
+): Deal[] {
   const columns = toColumns(deals);
   for (const s of STAGES) columns[s] = columns[s].filter((other) => other !== id);
   columns[stage].splice(position, 0, id);

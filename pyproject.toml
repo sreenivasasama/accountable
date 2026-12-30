@@ -20,4 +20,18 @@ testpaths = ["backend/tests"]
 dev = [
     "httpx2>=2.18.4",
     "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.17.8",
+    "ty>=1.5.0",
 ]
+
+[tool.ruff]
+line-length = 100
+src = ["backend"]
+extend-exclude = ["course", "community_contributions"]
+
+[tool.ruff.lint]
+extend-select = ["C901"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 15

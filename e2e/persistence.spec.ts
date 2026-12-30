@@ -6,16 +6,31 @@ import { serverEnv } from "./env";
 import { expect, test } from "./fixtures";
 
 // Its own database and port, so it can stop the app and reset the data.
-const env = { ...process.env, ...serverEnv, ACCOUNTABLE_DB: join(tmpdir(), "accountable-e2e", "restart.db") };
+const env = {
+  ...process.env,
+  ...serverEnv,
+  ACCOUNTABLE_DB: join(tmpdir(), "accountable-e2e", "restart.db"),
+};
 const port = 8011;
 // Started directly rather than through `uv run`, so that stopping it stops the server itself.
 const python = process.platform === "win32" ? ".venv/Scripts/python.exe" : ".venv/bin/python";
 const seed = () => execFileSync("npm run seed", { env, shell: true });
 
 async function start() {
-  const server = spawn(python, ["-m", "uvicorn", "app.main:app", "--app-dir", "backend", "--port", String(port)], { env });
+  const server = spawn(
+    python,
+    ["-m", "uvicorn", "app.main:app", "--app-dir", "backend", "--port", String(port)],
+    { env },
+  );
   const api = await request.newContext({ baseURL: `http://127.0.0.1:${port}/api/` });
-  await expect.poll(() => api.get("health").then((r) => r.ok(), () => false)).toBe(true);
+  await expect
+    .poll(() =>
+      api.get("health").then(
+        (r) => r.ok(),
+        () => false,
+      ),
+    )
+    .toBe(true);
   return { server, api };
 }
 

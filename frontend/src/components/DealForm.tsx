@@ -1,5 +1,5 @@
-import { useRef } from "react";
-import { useForm } from "react-hook-form";
+import { useState } from "react";
+import { useForm, useWatch } from "react-hook-form";
 import { api, useApi, useSave } from "../api/client";
 import type { Contact, Deal, OrganizationRow } from "../api/types";
 import { localDate } from "../lib/dates";
@@ -10,6 +10,39 @@ import { Modal } from "./Modal";
 import ui from "./ui.module.css";
 
 type Props = { deal?: Deal; stage?: Stage; onClose: () => void };
+
+function initialValues(deal: Deal | undefined, stage: Stage) {
+  const startStage = deal?.stage ?? stage;
+  return {
+    name: deal?.name ?? "",
+    organization_id: String(deal?.organization_id ?? ""),
+    contact_id: String(deal?.contact_id ?? ""),
+    stage: startStage,
+    value: deal ? String(deal.value_cents / 100) : "",
+    probability: String(deal?.probability ?? PROBABILITY[startStage]),
+    close_date: deal?.close_date ?? (isClosed(startStage) ? localDate() : ""),
+  };
+}
+
+type FormValues = ReturnType<typeof initialValues>;
+type Typed = { probability: boolean; close_date: boolean };
+
+/** What to send: everything for a new deal, or only the changes to an existing one. */
+function requestBody(values: FormValues, initial: FormValues, typed: Typed, isNew: boolean) {
+  const changes: Record<string, unknown> = isNew ? { ...values } : changedFields(initial, values);
+  delete changes.probability;
+  delete changes.close_date;
+  if (typed.probability && !isClosed(values.stage))
+    changes.probability = Number(values.probability);
+  if (typed.close_date || isNew) changes.close_date = values.close_date || null;
+  if ("organization_id" in changes) changes.organization_id = Number(changes.organization_id);
+  if ("contact_id" in changes) changes.contact_id = Number(changes.contact_id);
+  if ("value" in changes) {
+    changes.value_cents = parseMoney(values.value);
+    delete changes.value;
+  }
+  return changes;
+}
 
 export function DealForm(props: Props) {
   const organizations = useApi<OrganizationRow[]>("/organizations");
@@ -30,50 +63,42 @@ export function Fields({
   organizations,
   contacts,
 }: Props & { organizations: OrganizationRow[]; contacts: Contact[] }) {
-  const startStage = deal?.stage ?? stage;
-  const initial = {
-    name: deal?.name ?? "",
-    organization_id: String(deal?.organization_id ?? ""),
-    contact_id: String(deal?.contact_id ?? ""),
-    stage: startStage,
-    value: deal ? String(deal.value_cents / 100) : "",
-    probability: String(deal?.probability ?? PROBABILITY[startStage]),
-    close_date: deal?.close_date ?? (isClosed(startStage) ? localDate() : ""),
-  };
-  const { register, handleSubmit, watch, setValue, formState } = useForm({ defaultValues: initial });
+  const initial = initialValues(deal, stage);
+  const { register, control, handleSubmit, setValue, formState } = useForm({
+    defaultValues: initial,
+  });
   const { errors } = formState;
   // A probability or close date is sent only when the user typed it, so the stage rules can fill the rest.
-  const typed = useRef({ probability: false, close_date: false });
-  const current = watch("stage");
-  const organization = watch("organization_id");
+  const [typed, setTyped] = useState({ probability: false, close_date: false });
+  const current = useWatch({ control, name: "stage" });
+  const organization = useWatch({ control, name: "organization_id" });
 
   const stageChanged = (next: Stage) => {
-    if (isClosed(next) || !typed.current.probability) {
+    if (isClosed(next) || !typed.probability) {
       const kept = deal && next === deal.stage ? deal.probability : PROBABILITY[next];
       setValue("probability", String(kept));
     }
-    if (!typed.current.close_date)
-      setValue("close_date", isClosed(next) && next !== deal?.stage ? localDate() : initial.close_date);
+    if (!typed.close_date)
+      setValue(
+        "close_date",
+        isClosed(next) && next !== deal?.stage ? localDate() : initial.close_date,
+      );
   };
 
-  const save = useSave((values: typeof initial) => {
-    const changes: Record<string, unknown> = deal ? changedFields(initial, values) : { ...values };
-    delete changes.probability;
-    delete changes.close_date;
-    if (typed.current.probability && !isClosed(values.stage)) changes.probability = Number(values.probability);
-    if (typed.current.close_date || !deal) changes.close_date = values.close_date || null;
-    if ("organization_id" in changes) changes.organization_id = Number(changes.organization_id);
-    if ("contact_id" in changes) changes.contact_id = Number(changes.contact_id);
-    if ("value" in changes) {
-      changes.value_cents = parseMoney(values.value);
-      delete changes.value;
-    }
-    return deal ? api(`/deals/${deal.id}`, "PATCH", changes) : api("/deals", "POST", changes);
+  const save = useSave((values: FormValues) => {
+    const body = requestBody(values, initial, typed, !deal);
+    return deal ? api(`/deals/${deal.id}`, "PATCH", body) : api("/deals", "POST", body);
   });
+  const errorFor = (name: keyof FormValues, sent: string = name) =>
+    errors[name]?.message ?? serverError(save.error, sent);
 
   return (
-    <form className={ui.form} noValidate onSubmit={handleSubmit((v) => save.mutate(v, { onSuccess: onClose }))}>
-      <Field label="Name" error={errors.name?.message ?? serverError(save.error, "name")}>
+    <form
+      className={ui.form}
+      noValidate
+      onSubmit={handleSubmit((v) => save.mutate(v, { onSuccess: onClose }))}
+    >
+      <Field label="Name" error={errorFor("name")}>
         <input {...register("name", { validate: (v) => !!v.trim() || "Enter a name." })} />
       </Field>
       <Field label="Organization" error={errors.organization_id?.message}>
@@ -91,7 +116,7 @@ export function Fields({
           ))}
         </select>
       </Field>
-      <Field label="Main contact" error={errors.contact_id?.message ?? serverError(save.error, "contact_id")}>
+      <Field label="Main contact" error={errorFor("contact_id")}>
         <select {...register("contact_id", { required: "Choose a main contact." })}>
           <option value="">Choose a contact</option>
           {contacts
@@ -113,7 +138,7 @@ export function Fields({
             ))}
           </select>
         </Field>
-        <Field label="Value (US$)" error={errors.value?.message ?? serverError(save.error, "value_cents")}>
+        <Field label="Value (US$)" error={errorFor("value", "value_cents")}>
           <input
             inputMode="decimal"
             {...register("value", {
@@ -121,17 +146,14 @@ export function Fields({
             })}
           />
         </Field>
-        <Field
-          label="Probability (%)"
-          error={errors.probability?.message ?? serverError(save.error, "probability")}
-        >
+        <Field label="Probability (%)" error={errorFor("probability")}>
           <input
             type="number"
             min={0}
             max={100}
             disabled={isClosed(current)}
             {...register("probability", {
-              onChange: () => (typed.current.probability = true),
+              onChange: () => setTyped((t) => ({ ...t, probability: true })),
               validate: (v) =>
                 isClosed(current) ||
                 (/^\d+$/.test(v ?? "") && Number(v) <= 100) ||
@@ -139,12 +161,12 @@ export function Fields({
             })}
           />
         </Field>
-        <Field label="Close date" error={errors.close_date?.message ?? serverError(save.error, "close_date")}>
+        <Field label="Close date" error={errorFor("close_date")}>
           <input
             type="date"
             {...register("close_date", {
               required: "Enter a close date.",
-              onChange: () => (typed.current.close_date = true),
+              onChange: () => setTyped((t) => ({ ...t, close_date: true })),
             })}
           />
         </Field>

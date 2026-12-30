@@ -11,7 +11,9 @@ def build(make, stage="new", labels="abc"):
 
 
 def move(client, deal, stage, position):
-    response = client.post(f"/api/deals/{deal['id']}/move", json={"stage": stage, "position": position})
+    response = client.post(
+        f"/api/deals/{deal['id']}/move", json={"stage": stage, "position": position}
+    )
     assert response.status_code == 200, response.text
 
 

@@ -2,10 +2,12 @@ import type { Locator, Page } from "@playwright/test";
 import { expect, test } from "./fixtures";
 import { amount, dialog, makeDeal, save, unique } from "./helpers";
 
-const column = (page: Page, stage: string) => page.getByRole("region", { name: stage, exact: true });
-const card = (page: Page, name: string) => page.getByRole("listitem", { name: new RegExp(`^${name},`) });
+const column = (page: Page, stage: string) =>
+  page.getByRole("region", { name: stage, exact: true });
+const card = (page: Page, name: string) =>
+  page.getByRole("listitem", { name: new RegExp(`^${name},`) });
 const names = async (page: Page, stage: string) =>
-  (await column(page, stage).getByRole("listitem").getByRole("link").allInnerTexts());
+  await column(page, stage).getByRole("listitem").getByRole("link").allInnerTexts();
 
 /** Drag with real mouse steps and wait until the move is saved. */
 async function drag(page: Page, from: Locator, to: Locator, offset = 0) {
@@ -29,13 +31,21 @@ test("dragging across and within columns is kept and changes the totals", async 
   const before = await amount(expected);
 
   // To the top of Proposal: 25% becomes 50% of US$10,000.
-  await drag(page, card(page, first.deal.name), column(page, "Proposal").getByRole("listitem").first());
+  await drag(
+    page,
+    card(page, first.deal.name),
+    column(page, "Proposal").getByRole("listitem").first(),
+  );
   await expect.poll(() => amount(expected)).toBe(before + 2500);
-  await expect.poll(async () => (await names(page, "Proposal")).slice(0, 2)).toEqual([first.deal.name, second.deal.name]);
+  await expect
+    .poll(async () => (await names(page, "Proposal")).slice(0, 2))
+    .toEqual([first.deal.name, second.deal.name]);
 
   // Down one place in the same column.
   await drag(page, card(page, first.deal.name), card(page, second.deal.name), 10);
-  await expect.poll(async () => (await names(page, "Proposal")).slice(0, 2)).toEqual([second.deal.name, first.deal.name]);
+  await expect
+    .poll(async () => (await names(page, "Proposal")).slice(0, 2))
+    .toEqual([second.deal.name, first.deal.name]);
   await page.reload();
   await expect(card(page, first.deal.name)).toBeVisible();
   expect((await names(page, "Proposal")).slice(0, 2)).toEqual([second.deal.name, first.deal.name]);
@@ -49,13 +59,20 @@ test("dragging across and within columns is kept and changes the totals", async 
 test("a card dropped at the bottom of a column stays there", async ({ page }) => {
   const { deal } = await makeDeal(page);
   await page.goto("/pipeline");
-  await drag(page, card(page, deal.name), column(page, "Negotiation").getByRole("button", { name: "Add deal" }), -60);
+  await drag(
+    page,
+    card(page, deal.name),
+    column(page, "Negotiation").getByRole("button", { name: "Add deal" }),
+    -60,
+  );
   await page.reload();
   await expect(card(page, deal.name)).toBeVisible();
   expect((await names(page, "Negotiation")).at(-1)).toBe(deal.name);
 });
 
-test("a deal added in a column starts at that stage, and late deals stand out", async ({ page }) => {
+test("a deal added in a column starts at that stage, and late deals stand out", async ({
+  page,
+}) => {
   const { organization, contact } = await makeDeal(page);
   const name = unique("Column");
   await page.goto("/pipeline");
@@ -85,5 +102,22 @@ test("a move that fails puts the card back and says so", async ({ page, expected
   await page.mouse.up();
   await failed;
   await expect(page.getByRole("alert")).toHaveText("The change was not saved.");
-  await expect(column(page, "New").getByRole("listitem", { name: new RegExp(deal.name) })).toBeVisible();
+  await expect(
+    column(page, "New").getByRole("listitem", { name: new RegExp(deal.name) }),
+  ).toBeVisible();
+});
+
+test("a click anywhere on a card opens the deal, and a short drag does not", async ({ page }) => {
+  const { deal } = await makeDeal(page);
+  await page.goto("/pipeline");
+  const box = (await card(page, deal.name).boundingBox())!;
+  // Picked up and put straight back.
+  await page.mouse.move(box.x + 40, box.y + box.height - 10);
+  await page.mouse.down();
+  await page.mouse.move(box.x + 52, box.y + box.height - 10, { steps: 3 });
+  await page.mouse.up();
+  await expect(page).toHaveURL(/\/pipeline$/);
+
+  await page.mouse.click(box.x + box.width - 10, box.y + box.height - 10);
+  await expect(page).toHaveURL(new RegExp(`/deals/${deal.id}$`));
 });

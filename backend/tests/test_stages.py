@@ -35,7 +35,10 @@ def test_closing_sets_today_and_reopening_keeps_it(client, make):
 
 
 def test_a_close_date_entered_while_closing_is_kept(client, make):
-    assert patch(client, make.deal(), stage="won", close_date="2026-03-03")["close_date"] == "2026-03-03"
+    assert (
+        patch(client, make.deal(), stage="won", close_date="2026-03-03")["close_date"]
+        == "2026-03-03"
+    )
 
 
 def test_each_stage_change_adds_one_entry(client, make):
@@ -49,5 +52,11 @@ def test_each_stage_change_adds_one_entry(client, make):
 def test_lost_from_stage(client, make):
     contact = make.contact()
     assert make.deal(contact, stage="lost")["lost_from_stage"] == "new"
-    assert patch(client, make.deal(contact, stage="proposal"), stage="lost")["lost_from_stage"] == "proposal"
-    assert patch(client, make.deal(contact, stage="won"), stage="lost")["lost_from_stage"] == "negotiation"
+    assert (
+        patch(client, make.deal(contact, stage="proposal"), stage="lost")["lost_from_stage"]
+        == "proposal"
+    )
+    assert (
+        patch(client, make.deal(contact, stage="won"), stage="lost")["lost_from_stage"]
+        == "negotiation"
+    )

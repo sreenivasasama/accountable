@@ -29,7 +29,7 @@ def detail(conn: Connection, id: int) -> dict:
 def create(conn: Connection, data: Contact) -> dict:
     get_row(conn, organizations, data.organization_id, "organization")
     values = {**data.model_dump(), "created_at": clock.now()}
-    id = conn.execute(insert(contacts).values(values)).inserted_primary_key[0]
+    id = conn.execute(insert(contacts).values(values).returning(contacts.c.id)).scalar_one()
     return detail(conn, id)
 
 

@@ -24,7 +24,9 @@ export function Deal() {
             <dl className={ui.details}>
               <dt>Organization</dt>
               <dd>
-                <Link to={`/organizations/${record.organization_id}`}>{record.organization_name}</Link>
+                <Link to={`/organizations/${record.organization_id}`}>
+                  {record.organization_name}
+                </Link>
               </dd>
               <dt>Main contact</dt>
               <dd>

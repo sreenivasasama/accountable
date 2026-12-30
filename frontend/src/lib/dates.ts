@@ -19,10 +19,14 @@ export function formatDate(date: string, today = localDate()): string {
   return date.startsWith(today.slice(0, 4)) ? short : `${short} ${String(year).slice(2)}`;
 }
 
-export const formatTime = (at: string, today = localDate()) => formatDate(localDate(new Date(at)), today);
+export const formatTime = (at: string, today = localDate()) =>
+  formatDate(localDate(new Date(at)), today);
 
 export const monthName = (month: string) => MONTHS[Number(month.slice(5, 7)) - 1];
 
-export function followUpStatus(date: string, today = localDate()): "overdue" | "today" | "upcoming" {
+export function followUpStatus(
+  date: string,
+  today = localDate(),
+): "overdue" | "today" | "upcoming" {
   return date < today ? "overdue" : date === today ? "today" : "upcoming";
 }

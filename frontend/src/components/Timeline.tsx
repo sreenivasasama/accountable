@@ -51,7 +51,11 @@ export function Timeline({ path, owner }: { path: string; owner: Owner }) {
             )}
             {entry.kind === "activity" && (
               <>
-                <button className={ui.small} aria-label={`Edit ${entry.description}`} onClick={() => setForm({ entry })}>
+                <button
+                  className={ui.small}
+                  aria-label={`Edit ${entry.description}`}
+                  onClick={() => setForm({ entry })}
+                >
                   Edit
                 </button>
                 <button

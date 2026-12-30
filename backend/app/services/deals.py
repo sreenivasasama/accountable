@@ -19,7 +19,11 @@ from app.services.common import get_row, merged
 
 def listing(conn: Connection, *where) -> list[dict]:
     query = (
-        select(deals, organizations.c.name.label("organization_name"), contacts.c.name.label("contact_name"))
+        select(
+            deals,
+            organizations.c.name.label("organization_name"),
+            contacts.c.name.label("contact_name"),
+        )
         .join(organizations, deals.c.organization_id == organizations.c.id)
         .join(contacts, deals.c.contact_id == contacts.c.id)
         .where(*where)
@@ -67,7 +71,11 @@ def stage_fields(current: dict, stage: str) -> dict:
 
 
 def record_change(conn: Connection, id: int, old: str, new: str) -> None:
-    conn.execute(insert(stage_changes).values(deal_id=id, from_stage=old, to_stage=new, changed_at=clock.now()))
+    conn.execute(
+        insert(stage_changes).values(
+            deal_id=id, from_stage=old, to_stage=new, changed_at=clock.now()
+        )
+    )
 
 
 def create(conn: Connection, data: Deal) -> dict:
@@ -83,7 +91,7 @@ def create(conn: Connection, data: Deal) -> dict:
             values["probability"] = PROBABILITY[data.stage]
     values["lost_from_stage"] = "new" if data.stage == "lost" else None
     values.update(position=0, created_at=clock.now())
-    id = conn.execute(insert(deals).values(values)).inserted_primary_key[0]
+    id = conn.execute(insert(deals).values(values).returning(deals.c.id)).scalar_one()
     place(conn, id, data.stage, 0)
     return detail(conn, id)
 

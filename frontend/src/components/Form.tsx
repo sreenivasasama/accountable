@@ -1,7 +1,15 @@
 import type { ApiError } from "../api/client";
 import ui from "./ui.module.css";
 
-export function Field({ label, error, children }: { label: string; error?: string; children: React.ReactNode }) {
+export function Field({
+  label,
+  error,
+  children,
+}: {
+  label: string;
+  error?: string;
+  children: React.ReactNode;
+}) {
   return (
     <div className={ui.field}>
       <label className={ui.field}>
@@ -17,7 +25,15 @@ export function Field({ label, error, children }: { label: string; error?: strin
   );
 }
 
-export function FormFooter({ onClose, saving, error }: { onClose: () => void; saving: boolean; error: Error | null }) {
+export function FormFooter({
+  onClose,
+  saving,
+  error,
+}: {
+  onClose: () => void;
+  saving: boolean;
+  error: Error | null;
+}) {
   return (
     <>
       {error && (
@@ -37,7 +53,8 @@ export function FormFooter({ onClose, saving, error }: { onClose: () => void; sa
   );
 }
 
-export const serverError = (error: Error | null, field: string) => (error as ApiError | null)?.errors?.[field];
+export const serverError = (error: Error | null, field: string) =>
+  (error as ApiError | null)?.errors?.[field];
 
 /** The fields that differ from where the form started, so an edit sends only what the user changed. */
 export function changedFields<T extends object>(before: T, after: T): Partial<T> {

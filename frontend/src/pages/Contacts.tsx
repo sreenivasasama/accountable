@@ -41,7 +41,12 @@ export function Contacts() {
         filters={
           <div className={ui.segments} role="group" aria-label="Status">
             {(["all", ...STATUSES] as const).map((s) => (
-              <button key={s} className={ui.small} aria-pressed={status === s} onClick={() => setStatus(s)}>
+              <button
+                key={s}
+                className={ui.small}
+                aria-pressed={status === s}
+                onClick={() => setStatus(s)}
+              >
                 {label(s)}
               </button>
             ))}

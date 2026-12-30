@@ -1,0 +1,31 @@
+# Runs before each commit: format the staged files, then lint, types and secrets.
+# No tests, so that committing stays quick. `npm run check` runs everything.
+glob_matcher: doublestar
+
+pre-commit:
+  jobs:
+    - name: format web
+      glob:
+        - "frontend/**/*.{ts,tsx,js,jsx,css,json,html}"
+        - "e2e/**/*.ts"
+        - "eslint.config.js"
+        - "playwright.config.ts"
+      run: npx prettier --write {staged_files}
+      stage_fixed: true
+    - name: format python
+      glob: "backend/**/*.py"
+      run: uv run ruff format {staged_files}
+      stage_fixed: true
+    - name: lint web
+      run: npx eslint .
+    - name: lint python
+      run: uv run ruff check backend
+    - name: types web
+      run: npm run typecheck
+    - name: types python
+      run: uv run ty check backend
+    - name: secrets
+      run: gitleaks git . --pre-commit --staged --no-banner --redact
+      fail_text: >-
+        gitleaks found a secret, or isn't installed
+        (winget install Gitleaks.Gitleaks, or brew install gitleaks)

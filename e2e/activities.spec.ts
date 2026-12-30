@@ -47,7 +47,9 @@ test("a follow-up can be marked done from the dashboard", async ({ page }) => {
   await save(page);
   await page.goto("/");
   const followUps = page.getByRole("region", { name: "Follow-ups" });
-  await expect(followUps.getByRole("listitem").filter({ hasText: text })).toContainText("Due today");
+  await expect(followUps.getByRole("listitem").filter({ hasText: text })).toContainText(
+    "Due today",
+  );
   await followUps.getByRole("button", { name: `Done: ${text}` }).click();
   await expect(followUps).not.toContainText(text);
 });

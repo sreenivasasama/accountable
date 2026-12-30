@@ -5,7 +5,13 @@ import { changedFields, Field, FormFooter, serverError } from "./Form";
 import { Modal } from "./Modal";
 import ui from "./ui.module.css";
 
-export function OrganizationForm({ organization, onClose }: { organization?: Organization; onClose: () => void }) {
+export function OrganizationForm({
+  organization,
+  onClose,
+}: {
+  organization?: Organization;
+  onClose: () => void;
+}) {
   const initial = {
     name: organization?.name ?? "",
     website: organization?.website ?? "",
@@ -20,8 +26,15 @@ export function OrganizationForm({ organization, onClose }: { organization?: Org
   );
   return (
     <Modal title={organization ? "Edit organization" : "Add organization"} onClose={onClose}>
-      <form className={ui.form} noValidate onSubmit={handleSubmit((v) => save.mutate(v, { onSuccess: onClose }))}>
-        <Field label="Name" error={formState.errors.name?.message ?? serverError(save.error, "name")}>
+      <form
+        className={ui.form}
+        noValidate
+        onSubmit={handleSubmit((v) => save.mutate(v, { onSuccess: onClose }))}
+      >
+        <Field
+          label="Name"
+          error={formState.errors.name?.message ?? serverError(save.error, "name")}
+        >
           <input {...register("name", { validate: (v) => !!v.trim() || "Enter a name." })} />
         </Field>
         <Field label="Website">

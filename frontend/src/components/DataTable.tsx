@@ -23,7 +23,17 @@ type Props<T> = {
   filters?: React.ReactNode;
 };
 
-export function DataTable<T>({ rows, columns, name, link, onEdit, onDelete, late, empty, filters }: Props<T>) {
+export function DataTable<T>({
+  rows,
+  columns,
+  name,
+  link,
+  onEdit,
+  onDelete,
+  late,
+  empty,
+  filters,
+}: Props<T>) {
   const [query, setQuery] = useState("");
   const [sorting, setSorting] = useState<SortingState>([]);
   const navigate = useNavigate();
@@ -99,7 +109,11 @@ export function DataTable<T>({ rows, columns, name, link, onEdit, onDelete, late
               ))}
               <td onClick={(e) => e.stopPropagation()}>
                 <div className={ui.rowActions}>
-                  <button className={ui.small} aria-label={`Edit ${name(row.original)}`} onClick={() => onEdit(row.original)}>
+                  <button
+                    className={ui.small}
+                    aria-label={`Edit ${name(row.original)}`}
+                    onClick={() => onEdit(row.original)}
+                  >
                     Edit
                   </button>
                   <button
@@ -115,7 +129,9 @@ export function DataTable<T>({ rows, columns, name, link, onEdit, onDelete, late
           ))}
         </tbody>
       </table>
-      {rows && !shown.length && <p className="muted">{query || rows.length ? "No matches." : empty}</p>}
+      {rows && !shown.length && (
+        <p className="muted">{query || rows.length ? "No matches." : empty}</p>
+      )}
     </div>
   );
 }

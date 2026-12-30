@@ -1,0 +1,8 @@
+[extend]
+useDefault = true
+
+# For the folder scan only. It is not named .gitleaks.toml, which the history scan would also load
+# and so let a committed .env through.
+[[allowlists]]
+description = "The git-ignored .env, and installed third-party packages"
+paths = ['''(^|/)\.env$''', '''(^|/)\.venv/''', '''(^|/)node_modules/''']

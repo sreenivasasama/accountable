@@ -42,4 +42,5 @@ export function ConfirmDelete({ kind, path, message, blocked, onClose }: Props) 
   );
 }
 
-export const plural = (count: number, one: string, many = `${one}s`) => `${count} ${count === 1 ? one : many}`;
+export const plural = (count: number, one: string, many = `${one}s`) =>
+  `${count} ${count === 1 ? one : many}`;

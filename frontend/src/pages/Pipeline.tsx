@@ -13,11 +13,17 @@ import {
   type DragEndEvent,
   type DragOverEvent,
 } from "@dnd-kit/core";
-import { arrayMove, SortableContext, sortableKeyboardCoordinates, useSortable, verticalListSortingStrategy } from "@dnd-kit/sortable";
+import {
+  arrayMove,
+  SortableContext,
+  sortableKeyboardCoordinates,
+  useSortable,
+  verticalListSortingStrategy,
+} from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
-import { Link, useNavigate } from "react-router";
+import { Link } from "react-router";
 import { api, useApi } from "../api/client";
 import type { Deal } from "../api/types";
 import { LateMark } from "../components/Badges";
@@ -53,7 +59,6 @@ function CardBody({ deal }: { deal: Deal }) {
 const cardClass = (deal: Deal) => `${styles.card} ${isLate(deal) ? styles.late : ""}`;
 
 function Card({ deal }: { deal: Deal }) {
-  const navigate = useNavigate();
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({
     id: deal.id,
     attributes: { role: "listitem" },
@@ -64,7 +69,6 @@ function Card({ deal }: { deal: Deal }) {
       className={`${cardClass(deal)} ${isDragging ? styles.dragging : ""}`}
       style={{ transform: CSS.Translate.toString(transform), transition }}
       aria-label={`${deal.name}, ${deal.organization_name}`}
-      onClick={() => navigate(`/deals/${deal.id}`)}
       {...attributes}
       {...listeners}
     >
@@ -131,9 +135,12 @@ export function Pipeline() {
   const collision: CollisionDetection = (args) => {
     const stage = pointerWithin(args).find((c) => isStage(c.id))?.id as Stage | undefined;
     if (!stage || !args.pointerCoordinates) return closestCorners(args);
-    const inColumn = args.droppableContainers.filter((c) => columns[stage].includes(c.id as number));
+    const inColumn = args.droppableContainers.filter((c) =>
+      columns[stage].includes(c.id as number),
+    );
     const last = args.droppableRects.get(columns[stage].at(-1) ?? -1);
-    if (!inColumn.length || (last && args.pointerCoordinates.y > last.bottom)) return [{ id: stage }];
+    if (!inColumn.length || (last && args.pointerCoordinates.y > last.bottom))
+      return [{ id: stage }];
     return closestCenter({ ...args, droppableContainers: inColumn });
   };
 
@@ -198,7 +205,9 @@ export function Pipeline() {
       <DndContext
         sensors={sensors}
         collisionDetection={collision}
-        onDragStart={({ active }) => setHeld({ id: active.id as number, columns: toColumns(deals) })}
+        onDragStart={({ active }) =>
+          setHeld({ id: active.id as number, columns: toColumns(deals) })
+        }
         onDragOver={onDragOver}
         onDragEnd={onDragEnd}
         onDragCancel={() => setHeld(null)}

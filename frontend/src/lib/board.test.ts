@@ -3,7 +3,15 @@ import type { Deal } from "../api/types";
 import { isLate, moveCard, toColumns, totals } from "./board";
 
 const deal = (id: number, position: number, more: Partial<Deal> = {}) =>
-  ({ id, position, stage: "new", value_cents: 101, probability: 50, close_date: "2026-07-01", ...more }) as Deal;
+  ({
+    id,
+    position,
+    stage: "new",
+    value_cents: 101,
+    probability: 50,
+    close_date: "2026-07-01",
+    ...more,
+  }) as Deal;
 
 test("only open deals past their close date are late", () => {
   expect(isLate({ stage: "new", close_date: "2026-06-14" }, "2026-06-15")).toBe(true);

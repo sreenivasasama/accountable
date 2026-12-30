@@ -21,6 +21,9 @@ test("record pages link to each other", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1, name: contact.name })).toBeVisible();
   await page.getByRole("link", { name: deal.name }).click();
   await expect(page.getByRole("heading", { level: 1, name: deal.name })).toBeVisible();
-  await page.getByRole("region", { name: "Details" }).getByRole("link", { name: organization.name }).click();
+  await page
+    .getByRole("region", { name: "Details" })
+    .getByRole("link", { name: organization.name })
+    .click();
   await expect(page.getByRole("heading", { level: 1, name: organization.name })).toBeVisible();
 });

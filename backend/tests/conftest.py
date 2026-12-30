@@ -42,13 +42,23 @@ def make(client):
 
         def contact(self, organization=None, **fields):
             organization = organization or self.organization()
-            return self.post("contacts", **{"name": "Ana", "organization_id": organization["id"], **fields})
+            return self.post(
+                "contacts", **{"name": "Ana", "organization_id": organization["id"], **fields}
+            )
 
         def deal(self, contact=None, **fields):
             contact = contact or self.contact()
-            return self.post("deals", **{
-                "name": "Portal", "organization_id": contact["organization_id"], "contact_id": contact["id"],
-                "value_cents": 100_000, "close_date": "2026-07-01", **fields})
+            return self.post(
+                "deals",
+                **{
+                    "name": "Portal",
+                    "organization_id": contact["organization_id"],
+                    "contact_id": contact["id"],
+                    "value_cents": 100_000,
+                    "close_date": "2026-07-01",
+                    **fields,
+                },
+            )
 
         def activity(self, **fields):
             return self.post("activities", **{"type": "note", "description": "Hello", **fields})
