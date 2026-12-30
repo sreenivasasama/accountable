@@ -5,7 +5,8 @@ export default defineConfig({
   testDir: "e2e",
   // One database is shared, so tests run one at a time.
   workers: 1,
-  reporter: "list",
+  // CI also writes an HTML report, which the workflow uploads when a run fails.
+  reporter: process.env.CI ? [["list"], ["html", { open: "never" }]] : "list",
   use: {
     baseURL: `http://127.0.0.1:${webPort}`,
     channel: "chrome",

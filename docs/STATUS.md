@@ -22,6 +22,8 @@ The data is in `data/accountable.db`. A change to the tables needs `npm run seed
 
 - 2026-12-30: added hooks. The pre-commit hook is in `lefthook.yml`. Claude Code's are in `.claude/settings.json` and `.claude/hooks/`: one runs `check:quick` at the end of a turn and blocks once if it fails, one blocks edits to `.env` and any shell command that names it. `App.test.tsx` timed out once in four runs of `check:quick`; not yet fixed.
 
+- 2026-12-30: added CI in `.github/workflows/ci.yml`: on every push, gitleaks and then `npm run check` on Ubuntu, with the Playwright report uploaded if it fails. Not yet run on GitHub.
+
 ## Setup
 
 - 2026-12-29: added the `grill-me` and `grilling` skills from `mattpocock/skills` to `.claude/skills/`.
