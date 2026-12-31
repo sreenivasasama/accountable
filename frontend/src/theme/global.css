@@ -33,6 +33,7 @@
   --selected: var(--midnight);
   --selected-text: var(--white);
   --late: #fde8ed;
+  --late-muted: #536f79;
   --due: #ffe7b3;
   --due-text: var(--marigold-dark);
   --sidebar-hover: rgb(255 255 255 / 8%);
@@ -77,6 +78,7 @@
   --selected: var(--sea-mist);
   --selected-text: var(--midnight);
   --late: #3a0f1b;
+  --late-muted: #8fa8b0;
   --due: #3d2a00;
   --due-text: #ffd47a;
 

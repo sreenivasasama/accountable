@@ -26,7 +26,7 @@ The data is in `data/accountable.db`. A change to the tables needs `npm run seed
 
 - 2026-12-30: added `docs/IMPROVE.md`, run at Deploy between the review fixes and the merge, and pointed `AGENTS.md` at it.
 
-- 2026-12-30: added dark mode (`docs/changes/dark-mode/`): a toggle in the sidebar, remembered in the browser, with every color now a token in `global.css`. Light mode matched screenshots taken before the change, apart from the toggle. `npm run check` does not pass yet: the new contrast test finds `--muted` on `--late` (the small grey text on a late card) is 4.33:1 in light mode, a pair from before this change, awaiting a decision. The review and `docs/IMPROVE.md` are still to do.
+- 2026-12-30: added dark mode (`docs/changes/dark-mode/`): a toggle in the sidebar, remembered in the browser, with every color now a token in `global.css`. Light mode matched screenshots taken before the change, apart from the toggle. The one exception: the small grey text on late cards is now `#536F79`, as the old grey was 4.33:1 on the pink tint. `npm run check` passes. The review and `docs/IMPROVE.md` are still to do.
 
 ## Setup
 

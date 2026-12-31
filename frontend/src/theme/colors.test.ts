@@ -65,7 +65,8 @@ function ratio(mode: Record<string, string>, text: string, background: string) {
 /** Each text color with the backgrounds it is written on. */
 const pairs: [string, string[]][] = [
   ["--text", ["--page", "--panel", "--soft", "--field", "--field-disabled", "--late"]],
-  ["--muted", ["--page", "--panel", "--late"]],
+  ["--muted", ["--page", "--panel"]],
+  ["--late-muted", ["--late"]],
   ["--link", ["--page", "--panel"]],
   ["--error", ["--page", "--panel"]],
   ["--selected-text", ["--selected"]],

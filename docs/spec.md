@@ -266,6 +266,7 @@ Follows the brand skill in `.claude/skills/brand/`, which takes priority over an
 | Panels, cards, dialogs | white | black `#000000` |
 | Text | Midnight `#073B4C` | Sea Mist `#CDD8DB` |
 | Secondary text | `#56737D` | `#8FA8B0` |
+| Secondary text on late cards | `#536F79` | `#8FA8B0` |
 
 In dark mode:
 

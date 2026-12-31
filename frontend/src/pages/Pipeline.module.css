@@ -68,6 +68,10 @@
 .card.late {
   background: var(--late);
 }
+/* The usual grey is too faint on the late tint. */
+.card.late small {
+  color: var(--late-muted);
+}
 .card a {
   color: var(--text);
   font-weight: 600;
