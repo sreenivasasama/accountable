@@ -14,7 +14,7 @@ Accountable is a business management system: a sales CRM that will grow into a f
 
 It has five sections: a Dashboard, Organizations, Contacts, Deals and a Pipeline board, with activities, follow-ups and sample data. No other systems are involved.
 
-It does not have: sign-in or several users, dark mode, phone layouts, AI features, email, calendar or phone integrations, currencies other than US dollars, reports beyond the dashboard, tags or custom fields, changes to the pipeline stages, or import and export.
+It does not have: sign-in or several users, a dark mode that follows the device's setting, phone layouts, AI features, email, calendar or phone integrations, currencies other than US dollars, reports beyond the dashboard, tags or custom fields, changes to the pipeline stages, or import and export.
 
 ## 2. Requirements
 
@@ -201,7 +201,7 @@ For the funnel, an open deal reaches its current stage, a won deal reaches Won, 
 
 ## 7. Screens
 
-A fixed left sidebar holds the product name, the tagline "Know where every deal stands." and the five sections. The content area is designed for laptop and desktop screens, 1280px wide and up. An unknown address says the page does not exist.
+A fixed left sidebar holds the product name, the tagline "Know where every deal stands." and the five sections, with the dark mode toggle at the bottom. The sidebar is on every screen, including the page for an unknown address. The content area is designed for laptop and desktop screens, 1280px wide and up. An unknown address says the page does not exist.
 
 | Path | Screen |
 |---|---|
@@ -238,26 +238,63 @@ Add and edit open in a dialog over the current screen. Choosing an organization 
 
 ## 8. Look and feel
 
-Follows the brand skill in `.claude/skills/brand/`, which takes priority over any general design guidance. Light mode only.
+Follows the brand skill in `.claude/skills/brand/`, which takes priority over any general design guidance. There is a light mode and a dark mode.
+
+### Light and dark
+
+- A toggle labelled "Dark mode" at the bottom of the sidebar switches between them and shows which is on. It works with the keyboard.
+- Light is the default, whatever the device is set to.
+- The choice is remembered in the browser, and applies from the first paint after a reload, with no flash of the other mode.
+- Everything follows the mode: pages, panels, cards, tables, forms, dialogs, menus, messages, and charts with their hover boxes.
+- Every color is a token, defined for both modes in one place. Components and charts use the tokens and hold no colors of their own.
+
+### Both modes
 
 - Instrument Sans for headings and body, Instrument Serif only for a tagline, JetBrains Mono for numbers, money and identifiers.
-- Page `#F0F4F5`, white rounded panels with no outline, Midnight `#073B4C` text.
+- Panels and cards are rounded with no outline.
 - Primary buttons are Sea Green with Midnight text. Delete buttons are Raspberry with white text.
 - No one-edge borders, no line across the top of the page, and little or no gradient.
 - Plain labels, no exclamation marks. Money always carries its currency, for example `US$12,500`, with cents only when they are not zero. Where space is tight it is shortened to thousands, for example `US$11k`.
 - Dates read like `29 Dec`, with a two-digit year when it is not this year.
+- The sidebar is Midnight `#073B4C`.
+
+### Surfaces and text
+
+| Use | Light | Dark |
+|---|---|---|
+| Page | `#F0F4F5` | `#04232E` |
+| Panels, cards, dialogs | white | black `#000000` |
+| Text | Midnight `#073B4C` | Sea Mist `#CDD8DB` |
+| Secondary text | `#56737D` | `#8FA8B0` |
+
+In dark mode:
+
+- Form fields are filled with the page color and have a `#56737D` border, so they show on a black dialog. Chart hover boxes use the same fill.
+- Plain buttons are Midnight with Sea Mist text. The selected option in a group, such as the contact status filter, is Sea Mist with Midnight text.
+- Table lines and chart gridlines are `#123845`.
+- Late rows and cards are tinted `#3A0F1B`. The "Due today" mark is `#FFD47A` text on `#3D2A00`.
+- Chart marks that are Midnight in light mode (the revenue line and its points, and this month's bar) are Sea Mist, and the area under the line is `#0B3A33`.
+
+### Accent colors
+
+Primary buttons are Sea Green with Midnight text. Delete buttons are Raspberry with white text. These, the four dashboard figures and the "Overdue" mark look the same in both modes.
 
 Stage colors, used on the board, funnel and stage labels:
 
-| New | Qualified | Proposal | Negotiation | Won | Lost |
-|---|---|---|---|---|---|
-| Sea Green | Marigold | Coral | Dark Cerulean | Midnight | Sea Mist |
+| Mode | New | Qualified | Proposal | Negotiation | Won | Lost |
+|---|---|---|---|---|---|---|
+| Light | Sea Green | Marigold | Coral | Dark Cerulean | Midnight | Sea Mist |
+| Dark | Sea Green | Marigold | Coral | Dark Cerulean | Cerulean | Sea Mist |
+
+In dark mode, text on the Won color is black (5.3:1), as white and Midnight are below 4.5:1 on Cerulean.
 
 Raspberry is kept for late and overdue marks and for delete. A color is always paired with a text label.
 
-The brand lists five accent colors and there are six stages, so Won and Lost use Midnight and Sea Mist.
+The brand lists five accent colors and there are six stages, so Won and Lost use Midnight (Cerulean in dark mode) and Sea Mist.
 
-Darker shades for small text on white or the page background: green `#047857`, marigold `#8A5A00`, coral `#B4472A`, cerulean `#0B6E8F`, raspberry `#C22A50`.
+Small text needs 4.5:1 in both modes. In light mode, darker shades are used for small text on white or the page background: green `#047857`, marigold `#8A5A00`, coral `#B4472A`, cerulean `#0B6E8F`, raspberry `#C22A50`.
+
+In dark mode, lighter shades are used for small text, including links and error messages, on black or the page background: green `#5EE6C0`, marigold `#FFD47A`, coral `#F78C6B`, cerulean `#4FB8DC`, raspberry `#FF7A97`.
 
 White text on Cerulean (3.96:1) and on Raspberry (3.62:1) is below the usual 4.5:1 for small text. Use it only for bold labels of 14px or more, and the darker shade as the fill where text must be smaller.
 
@@ -277,8 +314,8 @@ Generated by `seed.py` with dates relative to the day it runs, then fixed. It is
 |---|---|
 | pytest | stage and probability rules, close dates, card ordering, timelines, delete rules and counts, validation, dashboard figures including month and year edges, seeding only a new database |
 | Vitest | money and date formatting, late and overdue logic, board totals, forms |
-| Playwright | the main flows: add, search, sort, edit and delete; the status filter; drag within and across columns, then reload; log and complete a follow-up; dashboard updates; no console errors |
+| Playwright | the main flows: add, search, sort, edit and delete; the status filter; drag within and across columns, then reload; log and complete a follow-up; dashboard updates; the dark mode toggle, remembered after a reload; no console errors |
 
 Tests that depend on the date fix "today" rather than using the clock. The end-to-end tests start their own servers on separate ports with a fresh temporary database, so they can run while the app is in use. A restart test checks that changes are still there.
 
-`npm test` also runs a type check. Passing it is necessary but not enough. Before a change is done, someone uses every section and action in a real browser, checks each screen by eye and confirms the console has no errors.
+`npm test` also runs a type check. Passing it is necessary but not enough. Before a change is done, someone uses every section and action in a real browser, checks each screen by eye in both modes and confirms the console has no errors.
