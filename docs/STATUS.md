@@ -24,6 +24,8 @@ The data is in `data/accountable.db`. A change to the tables needs `npm run seed
 
 - 2026-12-30: added CI in `.github/workflows/ci.yml`: on every push, gitleaks and then `npm run check` on Ubuntu, with the Playwright report uploaded if it fails. Not yet run on GitHub.
 
+- 2026-12-30: added `docs/IMPROVE.md`, run at Deploy between the review fixes and the merge, and pointed `AGENTS.md` at it.
+
 ## Setup
 
 - 2026-12-29: added the `grill-me` and `grilling` skills from `mattpocock/skills` to `.claude/skills/`.
