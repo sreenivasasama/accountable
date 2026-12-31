@@ -28,6 +28,8 @@ The data is in `data/accountable.db`. A change to the tables needs `npm run seed
 
 - 2026-12-30: added dark mode (`docs/changes/dark-mode/`): a toggle in the sidebar, remembered in the browser, with every color now a token in `global.css`. Light mode matched screenshots taken before the change, apart from the toggle. Two exceptions, both for contrast: the small grey text on late cards is now `#536F79`, as the old grey was 4.33:1 on the pink tint, and the bar chart's hover text for earlier months is now `#0B6E8F`, as Cerulean was 3.96:1 on white. `npm run check` passes. The review's one Important finding is fixed; its three smaller points are open. `docs/IMPROVE.md` has been followed.
 
+- 2026-12-31: CI now runs `npm run check:quick` in place of `npm run check`, so it leaves out the end-to-end tests, and no longer uploads a Playwright report. Run `npm run check` locally to cover them.
+
 ## Setup
 
 - 2026-12-31: added two Claude Code subagents in `.claude/agents/`, both on Sonnet: `reviewer`, which reviews a branch against `docs/REVIEW.md` and only reads, and `ui-check`, which checks the running app with the Playwright MCP server. Neither has had a trial run yet.
