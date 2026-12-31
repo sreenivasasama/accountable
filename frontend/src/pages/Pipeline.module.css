@@ -50,7 +50,7 @@
 }
 .card {
   flex: none;
-  background: #fff;
+  background: var(--panel);
   border-radius: 12px;
   padding: 10px;
   cursor: grab;
@@ -66,10 +66,10 @@
   inset: 0;
 }
 .card.late {
-  background: #fde8ed;
+  background: var(--late);
 }
 .card a {
-  color: var(--midnight);
+  color: var(--text);
   font-weight: 600;
   display: block;
 }
@@ -88,7 +88,7 @@
   opacity: 0.35;
 }
 .lifted {
-  box-shadow: 0 10px 24px rgb(7 59 76 / 25%);
+  box-shadow: 0 10px 24px var(--shadow);
   list-style: none;
   cursor: grabbing;
 }

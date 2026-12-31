@@ -34,14 +34,15 @@
   padding: 8px 14px;
   cursor: pointer;
   background: var(--soft);
-  color: var(--midnight);
+  color: var(--text);
 }
 .primary {
   background: var(--sea-green);
+  color: var(--midnight);
 }
 .danger {
   background: var(--raspberry);
-  color: #fff;
+  color: var(--white);
   font-size: 14px;
 }
 .small {
@@ -66,14 +67,14 @@
 .field textarea {
   font: inherit;
   color: inherit;
-  background: #fff;
-  border: 1px solid var(--sea-mist);
+  background: var(--field);
+  border: 1px solid var(--field-line);
   border-radius: 10px;
   padding: 8px 10px;
   width: 100%;
 }
 .field input:disabled {
-  background: var(--page);
+  background: var(--field-disabled);
 }
 .toolbar {
   display: flex;
@@ -89,8 +90,8 @@
   gap: 4px;
 }
 .segments button[aria-pressed="true"] {
-  background: var(--midnight);
-  color: #fff;
+  background: var(--selected);
+  color: var(--selected-text);
 }
 .table {
   width: 100%;
@@ -122,7 +123,7 @@
   background: var(--page);
 }
 .table tbody tr.late {
-  background: #fde8ed;
+  background: var(--late);
 }
 .table .numeric {
   text-align: right;
@@ -138,7 +139,7 @@
 .overlay {
   position: fixed;
   inset: 0;
-  background: rgb(7 59 76 / 45%);
+  background: var(--overlay);
   z-index: 10;
 }
 .dialog {
@@ -147,7 +148,7 @@
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  background: #fff;
+  background: var(--panel);
   border-radius: var(--radius);
   padding: 24px;
   width: min(480px, 94vw);
@@ -186,7 +187,7 @@
   gap: 8px;
 }
 .error {
-  color: var(--raspberry-dark);
+  color: var(--error);
   font-weight: 600;
   font-size: 12px;
 }
@@ -253,9 +254,9 @@
 }
 .overdue {
   background: var(--raspberry-dark);
-  color: #fff;
+  color: var(--white);
 }
 .today {
-  background: #ffe7b3;
-  color: var(--marigold-dark);
+  background: var(--due);
+  color: var(--due-text);
 }

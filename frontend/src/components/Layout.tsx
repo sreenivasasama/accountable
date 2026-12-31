@@ -1,5 +1,6 @@
 import { NavLink, Outlet } from "react-router";
 import styles from "./Layout.module.css";
+import { ThemeToggle } from "./ThemeToggle";
 
 const sections = [
   ["/", "Dashboard"],
@@ -22,6 +23,7 @@ export function Layout() {
             </NavLink>
           ))}
         </nav>
+        <ThemeToggle />
       </aside>
       <main className={styles.main}>
         <Outlet />

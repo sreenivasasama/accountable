@@ -8,6 +8,16 @@
       href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='4' fill='%2306D6A0'/></svg>"
     />
     <title>Accountable</title>
+    <!-- Before the first paint, so a saved dark mode never flashes light. See src/lib/theme.ts. -->
+    <script>
+      try {
+        if (localStorage.getItem("theme") === "dark")
+          document.documentElement.dataset.theme = "dark";
+      } catch {
+        // Storage is blocked, so the page stays light.
+      }
+    </script>
+    <link rel="stylesheet" href="/src/theme/global.css" />
   </head>
   <body>
     <div id="root"></div>

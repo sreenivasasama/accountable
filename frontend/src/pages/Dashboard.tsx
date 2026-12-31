@@ -4,11 +4,13 @@ import {
   Bar,
   BarChart,
   CartesianGrid,
+  DefaultTooltipContent,
   Funnel,
   FunnelChart,
   LabelList,
   ResponsiveContainer,
   Tooltip,
+  type TooltipContentProps,
   XAxis,
   YAxis,
 } from "recharts";
@@ -20,10 +22,11 @@ import { useMarkDone } from "../components/Timeline";
 import ui from "../components/ui.module.css";
 import { formatDate, formatTime, monthName } from "../lib/dates";
 import { money, shortMoney } from "../lib/format";
-import { label, STAGE_COLORS } from "../lib/stages";
+import { label, STAGE_COLORS, type Stage } from "../lib/stages";
 import styles from "./Dashboard.module.css";
 
-const axis = { fontSize: 11, fontFamily: "var(--mono)", fill: "#56737d" };
+const axis = { fontSize: 11, fontFamily: "var(--mono)", fill: "var(--muted)" };
+const hoverBox = { background: "var(--field)", borderColor: "var(--chart-hover-line)" };
 
 function Panel({
   title,
@@ -67,29 +70,37 @@ export function Dashboard() {
       "Open pipeline",
       money(data.open_value_cents),
       `${data.open_count} open deals`,
-      "#06d6a0",
-      "#073b4c",
+      "var(--sea-green)",
+      "var(--midnight)",
     ],
     [
       "Expected revenue",
       money(data.expected_cents),
       "Value times probability",
-      "#ffc145",
-      "#073b4c",
+      "var(--marigold)",
+      "var(--midnight)",
     ],
     [
       "Revenue won this month",
       money(data.won_this_month.revenue_cents),
       thisMonth,
-      "#f78c6b",
-      "#073b4c",
+      "var(--coral)",
+      "var(--midnight)",
     ],
-    ["Deals won this month", String(data.won_this_month.count), thisMonth, "#0b6e8f", "#ffffff"],
+    [
+      "Deals won this month",
+      String(data.won_this_month.count),
+      thisMonth,
+      "var(--cerulean-dark)",
+      "var(--white)",
+    ],
   ];
   const months = data.by_month.map((m, i) => ({
     ...m,
     name: monthName(m.month),
-    fill: i === data.by_month.length - 1 ? "#073b4c" : "#118ab2",
+    fill: i === data.by_month.length - 1 ? "var(--chart-mark)" : "var(--chart-bar)",
+    // The hover box writes in the bar's color, in a shade that can be read on it.
+    ink: i === data.by_month.length - 1 ? "var(--chart-mark)" : "var(--chart-bar-text)",
   }));
   const funnel = data.funnel.map((f) => ({
     ...f,
@@ -129,7 +140,7 @@ export function Dashboard() {
         <Panel title="Revenue won by month" note="Last 12 months">
           <ResponsiveContainer width="100%" height={240}>
             <AreaChart data={months} margin={{ top: 8, right: 16 }}>
-              <CartesianGrid vertical={false} stroke="#e4ebed" />
+              <CartesianGrid vertical={false} stroke="var(--line)" />
               <XAxis dataKey="name" tick={axis} tickLine={false} axisLine={false} interval={0} />
               <YAxis
                 tick={axis}
@@ -138,13 +149,19 @@ export function Dashboard() {
                 width={70}
                 tickFormatter={shortMoney}
               />
-              <Tooltip formatter={(value) => [money(Number(value)), "Revenue"]} />
+              <Tooltip
+                formatter={(value) => [money(Number(value)), "Revenue"]}
+                contentStyle={hoverBox}
+                cursor={{ stroke: "var(--chart-cursor)" }}
+              />
               <Area
                 dataKey="revenue_cents"
-                stroke="#073b4c"
+                stroke="var(--chart-mark)"
                 strokeWidth={2.5}
-                fill="#d5f7ec"
-                dot={{ r: 3, fill: "#073b4c" }}
+                fill="var(--chart-area)"
+                fillOpacity="var(--chart-area-opacity)"
+                dot={{ r: 3, fill: "var(--chart-mark)" }}
+                activeDot={{ stroke: "var(--panel)" }}
               />
             </AreaChart>
           </ResponsiveContainer>
@@ -152,7 +169,7 @@ export function Dashboard() {
         <Panel title="Deals won by month" note="Last 12 months">
           <ResponsiveContainer width="100%" height={240}>
             <BarChart data={months} margin={{ top: 8, right: 16 }}>
-              <CartesianGrid vertical={false} stroke="#e4ebed" />
+              <CartesianGrid vertical={false} stroke="var(--line)" />
               <XAxis dataKey="name" tick={axis} tickLine={false} axisLine={false} interval={0} />
               <YAxis
                 tick={axis}
@@ -161,7 +178,12 @@ export function Dashboard() {
                 width={30}
                 allowDecimals={false}
               />
-              <Tooltip formatter={(value) => [value, "Deals won"]} cursor={{ fill: "#f0f4f5" }} />
+              <Tooltip
+                formatter={(value) => [value, "Deals won"]}
+                contentStyle={hoverBox}
+                cursor={{ fill: "var(--page)", stroke: "var(--chart-cursor)" }}
+                content={BarHover}
+              />
               <Bar dataKey="count" radius={[4, 4, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
@@ -176,12 +198,13 @@ export function Dashboard() {
                 data={funnel}
                 lastShapeType="rectangle"
                 isAnimationActive={false}
+                stroke="var(--panel)"
               >
                 <LabelList position="center" dataKey="name" content={FunnelName} />
                 <LabelList
                   position="right"
                   dataKey="amount"
-                  fill="#073b4c"
+                  fill="var(--text)"
                   stroke="none"
                   fontFamily="var(--mono)"
                 />
@@ -232,7 +255,12 @@ export function Dashboard() {
   );
 }
 
-/** Stage names inside the funnel, light on the dark stages. */
+function BarHover(props: TooltipContentProps) {
+  const payload = props.payload.map((item) => ({ ...item, color: item.payload.ink }));
+  return <DefaultTooltipContent {...props} payload={payload} />;
+}
+
+/** Stage names inside the funnel, in the text color that suits each stage. */
 function FunnelName(props: {
   x?: unknown;
   y?: unknown;
@@ -241,7 +269,7 @@ function FunnelName(props: {
   value?: unknown;
 }) {
   const { x, y, width, height, value } = props;
-  const dark = value === "Negotiation" || value === "Won";
+  const stage = String(value).toLowerCase() as Stage;
   return (
     <text
       x={Number(x) + Number(width) / 2}
@@ -250,7 +278,7 @@ function FunnelName(props: {
       dominantBaseline="central"
       fontWeight={600}
       fontSize={13}
-      fill={dark ? "#ffffff" : "#073b4c"}
+      fill={STAGE_COLORS[stage].ink}
     >
       {String(value)}
     </text>

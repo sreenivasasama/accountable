@@ -6,21 +6,90 @@
   --raspberry: #ef476f;
   --midnight: #073b4c;
   --sea-mist: #cdd8db;
-  --page: #f0f4f5;
-  --panel: #ffffff;
+  --white: #ffffff;
+  --black: #000000;
   --green-dark: #047857;
   --marigold-dark: #8a5a00;
   --coral-dark: #b4472a;
   --cerulean-dark: #0b6e8f;
   --raspberry-dark: #c22a50;
-  --muted: #56737d;
-  --line: #e4ebed;
-  --soft: #e4ecee;
   --radius: 16px;
   --sans: "Instrument Sans Variable", system-ui, sans-serif;
   --serif: "Instrument Serif", Georgia, serif;
   --mono: "JetBrains Mono Variable", ui-monospace, monospace;
+
+  /* Named by use. Those in the dark block below change with the mode. */
+  --page: #f0f4f5;
+  --panel: var(--white);
+  --text: var(--midnight);
+  --muted: #56737d;
+  --link: var(--cerulean-dark);
+  --error: var(--raspberry-dark);
+  --line: #e4ebed;
+  --soft: #e4ecee;
+  --field: var(--white);
+  --field-line: var(--sea-mist);
+  --field-disabled: var(--page);
+  --selected: var(--midnight);
+  --selected-text: var(--white);
+  --late: #fde8ed;
+  --due: #ffe7b3;
+  --due-text: var(--marigold-dark);
+  --sidebar-hover: rgb(255 255 255 / 8%);
+  --overlay: rgb(7 59 76 / 45%);
+  --shadow: rgb(7 59 76 / 25%);
+  --switch-off: #56737d;
+
+  --stage-new: var(--sea-green);
+  --stage-new-text: var(--midnight);
+  --stage-qualified: var(--marigold);
+  --stage-qualified-text: var(--midnight);
+  --stage-proposal: var(--coral);
+  --stage-proposal-text: var(--midnight);
+  --stage-negotiation: var(--cerulean-dark);
+  --stage-negotiation-text: var(--white);
+  --stage-won: var(--midnight);
+  --stage-won-text: var(--white);
+  --stage-lost: var(--sea-mist);
+  --stage-lost-text: var(--midnight);
+
+  --chart-mark: var(--midnight);
+  --chart-bar: var(--cerulean);
+  --chart-bar-text: var(--cerulean);
+  --chart-area: #d5f7ec;
+  --chart-area-opacity: 0.6;
+  --chart-cursor: #cccccc;
+  --chart-hover-line: #cccccc;
   color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --page: #04232e;
+  --panel: var(--black);
+  --text: var(--sea-mist);
+  --muted: #8fa8b0;
+  --link: #4fb8dc;
+  --error: #ff7a97;
+  --line: #123845;
+  --soft: var(--midnight);
+  --field: var(--page);
+  --field-line: #56737d;
+  --field-disabled: var(--black);
+  --selected: var(--sea-mist);
+  --selected-text: var(--midnight);
+  --late: #3a0f1b;
+  --due: #3d2a00;
+  --due-text: #ffd47a;
+
+  --stage-won: var(--cerulean);
+  --stage-won-text: var(--black);
+
+  --chart-mark: var(--sea-mist);
+  --chart-bar-text: #4fb8dc;
+  --chart-area: #0b3a33;
+  --chart-area-opacity: 1;
+  --chart-cursor: #56737d;
+  --chart-hover-line: #56737d;
+  color-scheme: dark;
 }
 * {
   box-sizing: border-box;
@@ -28,7 +97,7 @@
 body {
   margin: 0;
   background: var(--page);
-  color: var(--midnight);
+  color: var(--text);
   font-family: var(--sans);
   font-size: 14px;
 }
@@ -41,7 +110,7 @@ h2 {
   margin: 0;
 }
 a {
-  color: var(--cerulean-dark);
+  color: var(--link);
   text-decoration: none;
 }
 a:hover {

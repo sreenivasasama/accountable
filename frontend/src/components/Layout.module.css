@@ -10,9 +10,11 @@
   position: sticky;
   top: 0;
   height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 .name {
-  color: #fff;
+  color: var(--white);
   font-size: 21px;
   font-weight: 700;
   padding: 0 12px;
@@ -35,13 +37,48 @@
   font-weight: 500;
 }
 .sidebar a:hover {
-  background: rgb(255 255 255 / 8%);
+  background: var(--sidebar-hover);
   text-decoration: none;
 }
 .sidebar a:global(.active) {
   background: var(--sea-green);
   color: var(--midnight);
   font-weight: 600;
+}
+.toggle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+  padding: 10px 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.switch {
+  width: 36px;
+  height: 20px;
+  border: 0;
+  border-radius: 10px;
+  padding: 2px;
+  background: var(--switch-off);
+  cursor: pointer;
+}
+.switch[data-state="checked"] {
+  background: var(--sea-green);
+}
+.switch:focus-visible {
+  outline: 2px solid var(--white);
+  outline-offset: 2px;
+}
+.thumb {
+  display: block;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--white);
+}
+.thumb[data-state="checked"] {
+  transform: translateX(16px);
 }
 .main {
   padding: 30px 28px 40px;
