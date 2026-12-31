@@ -30,6 +30,7 @@ The data is in `data/accountable.db`. A change to the tables needs `npm run seed
 
 ## Setup
 
+- 2026-12-31: added two Claude Code subagents in `.claude/agents/`, both on Sonnet: `reviewer`, which reviews a branch against `docs/REVIEW.md` and only reads, and `ui-check`, which checks the running app with the Playwright MCP server. Neither has had a trial run yet.
 - 2026-12-29: added the `grill-me` and `grilling` skills from `mattpocock/skills` to `.claude/skills/`.
 - 2026-12-29: clarified `docs/intent.md` with decisions from a `grill-me` session.
 - 2026-12-29: wrote `docs/specs.md`, the requirements and design for the MVP. No code yet.
