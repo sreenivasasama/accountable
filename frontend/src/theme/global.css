@@ -56,7 +56,7 @@
 
   --chart-mark: var(--midnight);
   --chart-bar: var(--cerulean);
-  --chart-bar-text: var(--cerulean);
+  --chart-bar-text: var(--cerulean-dark);
   --chart-area: #d5f7ec;
   --chart-area-opacity: 0.6;
   --chart-cursor: #cccccc;

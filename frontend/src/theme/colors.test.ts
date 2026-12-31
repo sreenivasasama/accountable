@@ -85,16 +85,12 @@ const pairs: [string, string[]][] = [
 /** The spec's exception: large bold labels, such as the delete button, need 3:1. */
 const boldLabels: [string, string[]][] = [["--white", ["--raspberry"]]];
 
-/** Light mode's bar hover text is Cerulean, as it was before dark mode, so only dark is checked. */
-const darkOnly = ["--chart-bar-text on --field"];
-
 test.each(Object.entries(modes))("text can be read in %s mode", (name, mode) => {
   const tooFaint = [
     ...pairs.map((pair) => [...pair, 4.5] as const),
     ...boldLabels.map((pair) => [...pair, 3] as const),
   ].flatMap(([text, backgrounds, least]) =>
     backgrounds
-      .filter((on) => !(name === "light" && darkOnly.includes(`${text} on ${on}`)))
       .filter((on) => ratio(mode, text, on) < least)
       .map((on) => `${text} on ${on}: ${ratio(mode, text, on).toFixed(2)}`),
   );
